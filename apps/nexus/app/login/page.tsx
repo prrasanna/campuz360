@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { parseLoginFeedback, type LoginSearchParams } from '../../lib/auth-feedback';
+import { parseLoginFeedback, type LoginSearchParams } from '@/lib/auth-feedback';
 import { LoginScreen } from './login-screen';
 
 function resetFeedbackHref(params: LoginSearchParams) {

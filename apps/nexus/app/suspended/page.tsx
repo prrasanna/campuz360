@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getUser } from '@campuz360/auth/server';
 import { Badge, Button, Card, Logo } from '@campuz360/ui';
-import { isUserActive } from '../../lib/access';
+import { isUserActive } from '@/lib/access';
 import { signOutAction } from '../actions';
 
 export default async function SuspendedPage() {

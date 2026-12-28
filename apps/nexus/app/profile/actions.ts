@@ -4,13 +4,13 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@campuz360/auth/server';
 import { campusNowIso } from '@campuz360/ui';
-import { requireActiveUser } from '../../lib/access';
+import { requireActiveUser } from '@/lib/access';
 import {
   AVATAR_BUCKET,
   getAvatarPath,
   validateAvatarBytes,
   validateWebpBytes,
-} from '../../lib/avatar';
+} from '@/lib/avatar';
 
 function fail(code: string): never {
   redirect(`/profile?avatarError=${encodeURIComponent(code)}`);

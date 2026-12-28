@@ -10,10 +10,10 @@ import {
   listTotalPages,
   parseListQuery,
 } from '@campuz360/ui';
-import { LeaveTaskCard } from '../../components/LeaveRequestCard';
+import { LeaveTaskCard } from '@/components/LeaveRequestCard';
 import { decideRequestAction } from '../actions';
-import { loadCampusInboxPreview } from '../../lib/inbox-preview';
-import { flowNav } from '../../lib/nav';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { flowNav } from '@/lib/nav';
 
 interface TaskRow {
   id: string;

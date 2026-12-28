@@ -116,6 +116,17 @@ Shell mounts the shared toaster and listens for offline → online connection to
 > - Do not import React pages from other apps
 > - Do not put `service_role` or secrets in `NEXT_PUBLIC_*`
 
+## Import alias (`@/`)
+
+`apps/shell/tsconfig.json` maps `@/*` to `./*` (the `apps/shell/` app root).
+
+- Use `@/` for app-local imports that would traverse two or more parent directories (`../../` or deeper):
+  - `import { ShellLayout } from '@/components/ShellLayout';`
+  - `import { readHandbookMarkdown } from '@/lib/handbook';`
+- Keep short, nearby relative imports (`./` and single `../`) where clearer (for example `./handbook.css` and `../lib/shell-nav`).
+- Never use `@/` to reach another app or bypass `@campuz360/*` workspace packages.
+- Preserve existing server-only / client-only module boundaries when migrating imports.
+
 ## Related reading
 
 - [Architecture](/handbook/architecture)

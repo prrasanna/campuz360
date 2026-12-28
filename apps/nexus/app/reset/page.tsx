@@ -3,14 +3,14 @@ import { redirect } from 'next/navigation';
 import { NEXUS_LOGIN_PATH } from '@campuz360/auth';
 import { getUser } from '@campuz360/auth/server';
 import { CampusFlashToasts } from '@campuz360/ui';
-import { AuthFooterLinks } from '../../components/auth/auth-footer-links';
-import { AuthShell } from '../../components/auth/auth-shell';
+import { AuthFooterLinks } from '@/components/auth/auth-footer-links';
+import { AuthShell } from '@/components/auth/auth-shell';
 import {
   RECOVERY_COOKIE_NAME,
   classifyResetParams,
   getResetFormError,
   type ResetSearchParams,
-} from '../../lib/password-reset';
+} from '@/lib/password-reset';
 import { RecoveryHashHandler } from './recovery-hash-handler';
 import { ResetInvalidView, ResetPasswordForm, ResetSuccessView } from './reset-views';
 

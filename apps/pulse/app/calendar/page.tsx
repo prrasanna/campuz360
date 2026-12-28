@@ -1,9 +1,9 @@
 import { createClient, getUserPermissions, requireActiveUser } from '@campuz360/auth/server';
 import { ModuleChrome, PageIntro, formatCampusMonthYear, formatCampusWeekHeading } from '@campuz360/ui';
-import { EventCalendar } from '../../components/EventCalendar';
-import { addDays, parseCalendarDate, startOfWeek, toDateKey } from '../../lib/calendar';
-import { loadCampusInboxPreview } from '../../lib/inbox-preview';
-import { PULSE_NAV } from '../../lib/nav';
+import { EventCalendar } from '@/components/EventCalendar';
+import { addDays, parseCalendarDate, startOfWeek, toDateKey } from '@/lib/calendar';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { PULSE_NAV } from '@/lib/nav';
 
 export default async function CalendarPage({
   searchParams,

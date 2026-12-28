@@ -1,6 +1,6 @@
 import { Badge, Button, Card } from '@campuz360/ui';
 import { NEXUS_LOGIN_PATH } from '@campuz360/auth';
-import { PasswordField } from '../../components/auth/password-field';
+import { PasswordField } from '@/components/auth/password-field';
 import { updatePasswordAction } from './actions';
 
 const FORGOT_PASSWORD_HREF = '/nexus/forgot-password';

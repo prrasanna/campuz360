@@ -21,10 +21,10 @@ import {
   listTotalPages,
   parseListQuery,
 } from '@campuz360/ui';
-import { createPostAction, decideJoinAction } from '../../actions';
-import { CommunityPostCard, type CommunityPost } from '../../../components/CommunityPostCard';
-import { loadCampusInboxPreview } from '../../../lib/inbox-preview';
-import { SPHERE_NAV } from '../../../lib/nav';
+import { createPostAction, decideJoinAction } from '@/app/actions';
+import { CommunityPostCard, type CommunityPost } from '@/components/CommunityPostCard';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { SPHERE_NAV } from '@/lib/nav';
 
 export default async function CommunityPage({
   params,

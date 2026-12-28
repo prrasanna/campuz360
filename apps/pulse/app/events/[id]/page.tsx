@@ -12,9 +12,9 @@ import {
   ModuleChrome,
   RichTextView,
 } from '@campuz360/ui';
-import { cancelRegistrationAction, markAttendedAction, registerAction, updateLocationAction } from '../../actions';
-import { loadCampusInboxPreview } from '../../../lib/inbox-preview';
-import { PULSE_NAV } from '../../../lib/nav';
+import { cancelRegistrationAction, markAttendedAction, registerAction, updateLocationAction } from '@/app/actions';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { PULSE_NAV } from '@/lib/nav';
 
 export default async function EventDetail({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireActiveUser();

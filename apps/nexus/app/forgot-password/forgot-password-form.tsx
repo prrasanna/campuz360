@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Button, Card, Input, Label } from '@campuz360/ui';
-import { AuthAlert } from '../../components/auth/auth-alert';
-import type { AuthFeedback } from '../../lib/auth-feedback';
+import { AuthAlert } from '@/components/auth/auth-alert';
+import type { AuthFeedback } from '@/lib/auth-feedback';
 import { resetPasswordAction } from '../actions';
 
 export function ForgotPasswordForm({ feedback }: { feedback: AuthFeedback | null }) {

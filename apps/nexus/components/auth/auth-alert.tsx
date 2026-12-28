@@ -3,7 +3,7 @@ import {
   type AuthFeedback,
   type AuthField,
   type AuthFlow,
-} from '../../lib/auth-feedback';
+} from '@/lib/auth-feedback';
 
 export function AuthAlert({
   feedback,

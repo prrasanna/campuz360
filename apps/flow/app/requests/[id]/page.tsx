@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient, getUserPermissions, requireActiveUser, userHasPermission } from '@campuz360/auth/server';
 import { Button, Card, ModuleChrome, PageIntro, formatCampusDateTime } from '@campuz360/ui';
-import { LeaveRequestCard } from '../../../components/LeaveRequestCard';
-import { ApprovalTimeline } from '../../../components/ApprovalTimeline';
-import { LeaveWorkflowChart } from '../../../components/LeaveWorkflowChart';
-import { loadCampusInboxPreview } from '../../../lib/inbox-preview';
-import { flowNav } from '../../../lib/nav';
-import { buildPipelineSteps } from '../../../lib/workflow';
+import { LeaveRequestCard } from '@/components/LeaveRequestCard';
+import { ApprovalTimeline } from '@/components/ApprovalTimeline';
+import { LeaveWorkflowChart } from '@/components/LeaveWorkflowChart';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { flowNav } from '@/lib/nav';
+import { buildPipelineSteps } from '@/lib/workflow';
 
 export default async function RequestDetail({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireActiveUser();

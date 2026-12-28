@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath }));
 vi.mock('next/navigation', () => ({ redirect: mocks.redirect }));
 vi.mock('@campuz360/auth/server', () => ({ createClient: mocks.createClient }));
-vi.mock('../../lib/access', () => ({ requireActiveUser: mocks.requireActiveUser }));
+vi.mock('@/lib/access', () => ({ requireActiveUser: mocks.requireActiveUser }));
 
 import { uploadAvatarAction } from './actions';
 

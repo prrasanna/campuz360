@@ -2,9 +2,9 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@campuz360/auth/server';
 import { Badge, EmptyState, ItemCard, ListPagination, ListToolbar, ModuleChrome, PageIntro } from '@campuz360/ui';
 import { listRange, listTotalPages, parseListQuery } from '@campuz360/ui';
-import { requireActivePermission } from '../../../lib/access';
-import { loadCampusInboxPreview } from '../../../lib/inbox-preview';
-import { nexusNav } from '../../../lib/nav';
+import { requireActivePermission } from '@/lib/access';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { nexusNav } from '@/lib/nav';
 
 interface RolePermissionRow {
   permissions?: { key?: string } | null;

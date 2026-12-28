@@ -7,9 +7,9 @@ import {
   requireActiveUser,
 } from '@campuz360/auth/server';
 import { Badge, Card, EmptyState } from '@campuz360/ui';
-import { ShellLayout } from '../../components/ShellLayout';
-import { normalizeSearchQuery, searchPermittedModules } from '../../lib/search';
-import { getRecentNotifications, getUnreadNotificationCount } from '../../lib/unread-notifications';
+import { ShellLayout } from '@/components/ShellLayout';
+import { normalizeSearchQuery, searchPermittedModules } from '@/lib/search';
+import { getRecentNotifications, getUnreadNotificationCount } from '@/lib/unread-notifications';
 
 export default async function SearchPage({
   searchParams,

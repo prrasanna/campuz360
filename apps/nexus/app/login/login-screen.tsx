@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { AuthFooterLinks } from '../../components/auth/auth-footer-links';
-import { AuthShell } from '../../components/auth/auth-shell';
-import type { AuthFeedback } from '../../lib/auth-feedback';
+import { AuthFooterLinks } from '@/components/auth/auth-footer-links';
+import { AuthShell } from '@/components/auth/auth-shell';
+import type { AuthFeedback } from '@/lib/auth-feedback';
 import { ForgotPasswordHashRedirect } from './forgot-password-hash-redirect';
 import { LoginForms, type AuthMode } from './login-forms';
 

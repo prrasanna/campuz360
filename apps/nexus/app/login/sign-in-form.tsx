@@ -1,9 +1,9 @@
 'use client';
 
 import { Button, Input, Label } from '@campuz360/ui';
-import { AuthAlert, FieldError, fieldA11y } from '../../components/auth/auth-alert';
-import { PasswordField } from '../../components/auth/password-field';
-import type { AuthFeedback } from '../../lib/auth-feedback';
+import { AuthAlert, FieldError, fieldA11y } from '@/components/auth/auth-alert';
+import { PasswordField } from '@/components/auth/password-field';
+import type { AuthFeedback } from '@/lib/auth-feedback';
 import { signInAction } from '../actions';
 
 export function SignInForm({

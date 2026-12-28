@@ -1,8 +1,8 @@
 import { createClient, getUserPermissions, requireActiveUser } from '@campuz360/auth/server';
 import { Button, CampusToastForm, Card, DialogFormFooter, FormModal, ModuleChrome } from '@campuz360/ui';
 import { savePrefsAction } from '../actions';
-import { loadCampusInboxPreview } from '../../lib/inbox-preview';
-import { CONNECT_NAV } from '../../lib/nav';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { CONNECT_NAV } from '@/lib/nav';
 
 export default async function SettingsPage() {
   const user = await requireActiveUser();

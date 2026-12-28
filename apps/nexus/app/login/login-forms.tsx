@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Card } from '@campuz360/ui';
-import type { AuthFeedback } from '../../lib/auth-feedback';
+import type { AuthFeedback } from '@/lib/auth-feedback';
 import { SignInForm } from './sign-in-form';
 import { SignUpForm } from './sign-up-form';
 

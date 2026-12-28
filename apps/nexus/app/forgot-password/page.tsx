@@ -1,7 +1,7 @@
 import { CampusFlashToasts } from '@campuz360/ui';
-import { AuthFooterLinks } from '../../components/auth/auth-footer-links';
-import { AuthShell } from '../../components/auth/auth-shell';
-import { parseLoginFeedback, type LoginSearchParams } from '../../lib/auth-feedback';
+import { AuthFooterLinks } from '@/components/auth/auth-footer-links';
+import { AuthShell } from '@/components/auth/auth-shell';
+import { parseLoginFeedback, type LoginSearchParams } from '@/lib/auth-feedback';
 import { ForgotPasswordForm } from './forgot-password-form';
 
 export default async function ForgotPasswordPage({
