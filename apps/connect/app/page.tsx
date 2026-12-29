@@ -123,7 +123,7 @@ export default async function ConnectHome({
               >
                 <div className="space-y-1">
                   <Label htmlFor="announcement-title">Announcement title</Label>
-                  <Input id="announcement-title" name="title" required />
+                  <Input id="announcement-title" name="title" minLength={3} maxLength={120} required />
                 </div>
                 <RichTextField name="content" label="Announcement content" required maxLength={5000} />
                 <div className="space-y-1">
@@ -134,7 +134,7 @@ export default async function ConnectHome({
                     <option value="staff">Staff</option>
                   </Select>
                 </div>
-                <DialogFormFooter primary={<Button type="submit">Publish</Button>} />
+                <DialogFormFooter className="flex-wrap" primary={<Button type="submit">Publish</Button>} />
               </CampusToastForm>
             </FormDrawer>
           ) : null
