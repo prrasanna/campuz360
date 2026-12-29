@@ -28,7 +28,6 @@ const updateMock = vi.fn(() => ({ eq: updateEqMock }));
 
 vi.mock('next/navigation', () => ({ redirect: (url: string) => redirectMock(url) }));
 vi.mock('next/cache', () => ({ revalidatePath: (path: string) => revalidatePathMock(path) }));
-vi.mock('@campuz360/ui', () => ({ campusNowIso: () => '2026-01-01T00:00:00.000Z' }));
 vi.mock('@campuz360/auth/server', () => ({
   getUser: () => getUserMock(),
   createClient: async () => ({
