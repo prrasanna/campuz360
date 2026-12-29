@@ -20,7 +20,6 @@ const redirectMock = vi.fn((url: string) => {
 });
 const revalidatePathMock = vi.fn();
 const getUserMock = vi.fn();
-const isUserActiveMock = vi.fn();
 const uploadMock = vi.fn();
 const maybeSingleMock = vi.fn();
 const selectMock = vi.fn(() => ({ maybeSingle: maybeSingleMock }));
@@ -32,14 +31,6 @@ vi.mock('next/cache', () => ({ revalidatePath: (path: string) => revalidatePathM
 vi.mock('@campuz360/ui', () => ({ campusNowIso: () => '2026-01-01T00:00:00.000Z' }));
 vi.mock('@campuz360/auth/server', () => ({
   getUser: () => getUserMock(),
-  isUserActive: (userId: string) => isUserActiveMock(userId),
-  getActiveUser: async () => {
-    const user = await getUserMock();
-    if (!user) return null;
-    return (await isUserActiveMock(user.id)) ? user : null;
-  },
-  getUserPermissions: vi.fn().mockResolvedValue([]),
-  userHasPermission: vi.fn().mockResolvedValue(false),
   createClient: async () => ({
     storage: { from: () => ({ upload: uploadMock }) },
     from: () => ({ update: updateMock }),
@@ -119,7 +110,6 @@ describe('uploadAvatarAction', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getUserMock.mockResolvedValue({ id: 'user-123' });
-    isUserActiveMock.mockResolvedValue(true);
     uploadMock.mockResolvedValue({ error: null });
     maybeSingleMock.mockResolvedValue({ data: { id: 'user-123' }, error: null });
   });
