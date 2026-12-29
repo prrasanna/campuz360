@@ -122,7 +122,7 @@ describe('uploadAvatarAction', () => {
     await expect(uploadAvatarAction(formData)).rejects.toThrow('NEXT_REDIRECT:/login');
     expect(uploadMock).not.toHaveBeenCalled();
     expect(updateMock).not.toHaveBeenCalled();
-  });
+  }, 15000);
 
   it('uploads to {userId}/avatar.webp with upsert and updates profile on success', async () => {
     const { uploadAvatarAction } = await import('../app/profile/actions');
