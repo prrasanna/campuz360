@@ -37,6 +37,7 @@ import {
   announcementAudienceLabel,
   announcementAudienceTone,
   announcementExcerpt,
+  buildAudienceSelectFilter,
 } from '../lib/announcements';
 import { loadCampusInboxPreview } from '../lib/inbox-preview';
 import { CONNECT_NAV } from '../lib/nav';
@@ -57,15 +58,20 @@ export default async function ConnectHome({
   const dir = parseSortDir(params.dir, 'desc');
   const { from, to } = listRange(page, pageSize);
   const supabase = await createClient();
-  const [{ data: announcements, count }, permissions] = await Promise.all([
-    supabase
-      .from('connect_announcements')
-      .select('*', { count: 'exact' })
-      .order(sort, { ascending: dir === 'asc' })
-      .range(from, to),
-    getUserPermissions(user.id),
+  const permissions = await getUserPermissions(user.id);
+  const audienceFilter = buildAudienceSelectFilter(user.id, permissions);
+  let announcementsQuery = supabase
+    .from('connect_announcements')
+    .select('*', { count: 'exact' })
+    .order(sort, { ascending: dir === 'asc' })
+    .range(from, to);
+  if (audienceFilter) {
+    announcementsQuery = announcementsQuery.or(audienceFilter);
+  }
+  const [{ data: announcements, count }, inbox] = await Promise.all([
+    announcementsQuery,
+    loadCampusInboxPreview(user.id),
   ]);
-  const inbox = await loadCampusInboxPreview(user.id);
   const canAnnounce =
     permissions.includes('connect.announce') || permissions.includes('connect.admin');
   const totalCount = count ?? 0;

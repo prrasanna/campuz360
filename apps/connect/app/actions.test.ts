@@ -15,7 +15,7 @@ vi.mock('@campuz360/auth/server', () => ({
 }));
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath }));
 
-import { publishAnnouncementAction, savePrefsAction } from './actions';
+import { markAllReadAction, publishAnnouncementAction, savePrefsAction } from './actions';
 
 function makeForm(entries: Record<string, string>): FormData {
   const fd = new FormData();
@@ -139,5 +139,63 @@ describe('savePrefsAction', () => {
     );
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/connect/settings');
     expect(result).toMatchObject({ ok: true, title: 'Preferences saved' });
+  });
+});
+
+describe('markAllReadAction', () => {
+  const USER_ID = '11111111-1111-4111-8111-111111111111';
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('updates only the signed-in user unread notifications', async () => {
+    const unreadRows = [{ id: 'notif-1' }, { id: 'notif-2' }];
+    const selectEqIsRead = vi.fn().mockResolvedValue({ data: unreadRows, error: null });
+    const selectEqUserId = vi.fn().mockReturnValue({ eq: selectEqIsRead });
+    const select = vi.fn().mockReturnValue({ eq: selectEqUserId });
+
+    const updateEqIsRead = vi.fn().mockResolvedValue({ error: null });
+    const updateEqUserId = vi.fn().mockReturnValue({ eq: updateEqIsRead });
+    const update = vi.fn().mockReturnValue({ eq: updateEqUserId });
+
+    const from = vi.fn((table: string) => {
+      if (table === 'connect_notifications') {
+        return { select, update };
+      }
+      throw new Error(`Unexpected table access: ${table}`);
+    });
+
+    mocks.getActiveUser.mockResolvedValue({ id: USER_ID });
+    mocks.createClient.mockResolvedValue({ from });
+
+    const result = await markAllReadAction();
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.undoIds).toEqual(['notif-1', 'notif-2']);
+    }
+    expect(from).toHaveBeenCalledWith('connect_notifications');
+    expect(select).toHaveBeenCalledWith('id');
+    expect(selectEqUserId).toHaveBeenCalledWith('user_id', USER_ID);
+    expect(selectEqIsRead).toHaveBeenCalledWith('is_read', false);
+    expect(update).toHaveBeenCalledWith({ is_read: true });
+    expect(updateEqUserId).toHaveBeenCalledWith('user_id', USER_ID);
+    expect(updateEqIsRead).toHaveBeenCalledWith('is_read', false);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith('/connect/notifications');
+  });
+
+  it('rejects signed-out users without updating any database rows', async () => {
+    mocks.getActiveUser.mockResolvedValue(null);
+
+    const result = await markAllReadAction();
+
+    expect(result).toEqual({
+      ok: false,
+      title: 'Sign in required',
+      description: undefined,
+    });
+    expect(mocks.createClient).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 });

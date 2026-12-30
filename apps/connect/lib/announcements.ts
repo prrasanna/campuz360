@@ -13,10 +13,19 @@ const AUDIENCE_LABELS: Record<string, string> = {
   staff: 'Staff',
 };
 
+export type AnnouncementAudience = 'all' | 'students' | 'staff';
+
+const STUDENT_AUDIENCE_PERMISSIONS: readonly Permission[] = ['flow.leave.submit'];
+const STAFF_AUDIENCE_PERMISSIONS: readonly Permission[] = [
+  'connect.announce',
+  'flow.leave.approve',
+  'nexus.admin',
+];
+
 export interface ValidAnnouncementInput {
   title: string;
   content: string;
-  audience: 'all' | 'students' | 'staff';
+  audience: AnnouncementAudience;
 }
 
 export type AnnouncementValidationResult =
@@ -43,6 +52,38 @@ export function announcementExcerpt(plain: string, max = 140) {
 
 export function canPublishAnnouncement(permissions: readonly Permission[]): boolean {
   return permissions.includes('connect.announce') || permissions.includes('connect.admin');
+}
+
+export function visibleAudiencesForUser(
+  permissions: readonly Permission[],
+): AnnouncementAudience[] {
+  if (permissions.includes('connect.admin')) return ['all', 'students', 'staff'];
+  const audiences: AnnouncementAudience[] = ['all'];
+  if (STUDENT_AUDIENCE_PERMISSIONS.some((p) => permissions.includes(p))) {
+    audiences.push('students');
+  }
+  if (STAFF_AUDIENCE_PERMISSIONS.some((p) => permissions.includes(p))) {
+    audiences.push('staff');
+  }
+  return audiences;
+}
+
+export function canViewAnnouncement(
+  announcement: { audience?: string | null; author_id?: string | null },
+  viewer: { userId: string; permissions: readonly Permission[] },
+): boolean {
+  if (announcement.author_id && announcement.author_id === viewer.userId) return true;
+  const audience = (announcement.audience ?? 'all').toLowerCase();
+  return visibleAudiencesForUser(viewer.permissions).includes(audience as AnnouncementAudience);
+}
+
+export function buildAudienceSelectFilter(
+  userId: string,
+  permissions: readonly Permission[],
+): string | null {
+  if (permissions.includes('connect.admin')) return null;
+  const audiences = visibleAudiencesForUser(permissions);
+  return `audience.in.(${audiences.join(',')}),author_id.eq.${userId}`;
 }
 
 export function validateAnnouncementInput(formData: FormData): AnnouncementValidationResult {

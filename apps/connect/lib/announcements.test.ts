@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildAudienceSelectFilter,
   canPublishAnnouncement,
+  canViewAnnouncement,
   mapConnectWriteError,
   validateAnnouncementInput,
+  visibleAudiencesForUser,
 } from './announcements';
 
 function makeForm(entries: Record<string, string>): FormData {
@@ -88,5 +91,37 @@ describe('mapConnectWriteError', () => {
   it('returns fallback failure copy for other database errors', () => {
     expect(mapConnectWriteError({ code: '08006' }, 'publish').title).toBe('Could not publish');
     expect(mapConnectWriteError({ code: '08006' }, 'prefs').title).toBe('Could not save preferences');
+  });
+});
+
+describe('announcement audience visibility helpers', () => {
+  it('maps RBAC permissions to visible audiences', () => {
+    expect(visibleAudiencesForUser(['connect.access'])).toEqual(['all']);
+    expect(visibleAudiencesForUser(['connect.access', 'flow.leave.submit'])).toEqual(['all', 'students']);
+    expect(visibleAudiencesForUser(['flow.leave.approve'])).toEqual(['all', 'staff']);
+    expect(visibleAudiencesForUser(['connect.announce'])).toEqual(['all', 'staff']);
+    expect(visibleAudiencesForUser(['connect.admin'])).toEqual(['all', 'students', 'staff']);
+  });
+
+  it('allows authors to always view their own notices and blocks mismatched audiences', () => {
+    const staffNotice = { audience: 'staff', author_id: 'author-1' };
+    expect(canViewAnnouncement(staffNotice, { userId: 'student-1', permissions: ['flow.leave.submit'] })).toBe(false);
+    expect(canViewAnnouncement(staffNotice, { userId: 'staff-1', permissions: ['flow.leave.approve'] })).toBe(true);
+    expect(canViewAnnouncement(staffNotice, { userId: 'author-1', permissions: ['connect.access'] })).toBe(true);
+
+    const studentNotice = { audience: 'students', author_id: 'author-1' };
+    expect(canViewAnnouncement(studentNotice, { userId: 'staff-1', permissions: ['connect.announce'] })).toBe(false);
+    expect(canViewAnnouncement(studentNotice, { userId: 'author-1', permissions: ['connect.announce'] })).toBe(true);
+    expect(canViewAnnouncement(studentNotice, { userId: 'admin-1', permissions: ['connect.admin'] })).toBe(true);
+  });
+
+  it('builds select filter for non-admins and returns null for connect.admin', () => {
+    expect(buildAudienceSelectFilter('u-1', ['connect.admin'])).toBeNull();
+    expect(buildAudienceSelectFilter('u-1', ['flow.leave.submit'])).toBe(
+      'audience.in.(all,students),author_id.eq.u-1',
+    );
+    expect(buildAudienceSelectFilter('u-1', ['connect.access'])).toBe(
+      'audience.in.(all),author_id.eq.u-1',
+    );
   });
 });

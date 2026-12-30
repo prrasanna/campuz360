@@ -1,15 +1,14 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-
 import { createClient, getUser, getUserPermissions } from '@campuz360/auth/server';
-import { campusFail, campusNowIso, campusOk, richTextToPlain, sanitizeRichText } from '@campuz360/ui';
+import { campusFail, campusNowIso, campusOk, richTextToPlain } from '@campuz360/ui';
+import { resolveAudienceRecipientIds } from '../lib/announcement-recipients';
 import {
   canPublishAnnouncement,
   mapConnectWriteError,
   validateAnnouncementInput,
 } from '../lib/announcements';
-import { announcementSchema } from '@campuz360/contracts';
 
 export async function publishAnnouncementAction(formData: FormData) {
   const user = await getUser();
@@ -30,10 +29,10 @@ export async function publishAnnouncementAction(formData: FormData) {
   });
   if (error) return mapConnectWriteError(error, 'publish');
 
-  const { data: profiles } = await supabase.from('profiles').select('id').eq('is_active', true).limit(200);
-  for (const p of profiles ?? []) {
+  const recipientIds = await resolveAudienceRecipientIds(supabase, validated.data.audience, user.id);
+  for (const recipientId of recipientIds) {
     await supabase.rpc('create_notification', {
-      p_user_id: p.id,
+      p_user_id: recipientId,
       p_title: validated.data.title,
       p_message: richTextToPlain(validated.data.content).slice(0, 180),
       p_link: '/connect',
