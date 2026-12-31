@@ -131,8 +131,8 @@ Cross-package imports in Shell must use the owning workspace package name and on
 
 - Run locally with `pnpm --filter @campuz360/shell test` (or `pnpm test`, which also runs automatically in `.github/workflows/ci.yml`).
 - Implemented with the TypeScript AST in [`lib/import-boundaries.ts`](../lib/import-boundaries.ts) and verified by [`lib/import-boundaries.test.ts`](../lib/import-boundaries.test.ts) across all seven apps and four shared packages.
-- Fails with file, line, violating specifier, and supported alternative for cross-app/package relative escapes, direct `apps/` or `packages/` imports, unknown `@campuz360/*` packages, and undeclared private subpaths (including `require()`, dynamic `import()`, and `vi.mock()`).
-- Allows app-local `@/` aliases and app-local relative imports (including existing `../../` paths while SHL-09 is pending). Justified temporary exceptions belong in `IMPORT_BOUNDARY_EXCEPTIONS` in `lib/import-boundaries.ts` with a non-empty `reason`.
+- Fails with file, line, violating specifier, and supported alternative for app-local imports going two or more directories up (`../../` or deeper), cross-app/package relative escapes, direct `apps/` or `packages/` imports, unknown `@campuz360/*` packages, and undeclared private subpaths (including `require()`, dynamic `import()`, and `vi.mock()`).
+- Allows app-local `@/` aliases and short nearby relative imports (`./` and single `../`); use `@/` when an app-local relative import would traverse two or more parent directories (`../../` or deeper). Justified temporary exceptions belong in `IMPORT_BOUNDARY_EXCEPTIONS` in `lib/import-boundaries.ts` with a non-empty `reason`.
 
 ## Toast feedback
 

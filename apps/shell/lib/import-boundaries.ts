@@ -80,6 +80,16 @@ export function checkFileImports(options: {
           message: 'Relative import escapes its app/package boundary.',
           suggestion: suggestForEscape(repoRoot, resolved, exportMap),
         });
+      } else if (relFile.startsWith('apps/') && /^\.\.(?:\/\.\.)+(?:\/|$)/.test(specifier)) {
+        const aliasTarget = normalize(path.relative(unitRoot, resolved));
+        const suggestion = aliasTarget ? `Use "@/` + `${aliasTarget}".` : 'Use the app-local "@/" alias.';
+        violations.push({
+          file: relFile,
+          line,
+          specifier,
+          message: 'App-local import goes two or more directories up.',
+          suggestion,
+        });
       }
       continue;
     }

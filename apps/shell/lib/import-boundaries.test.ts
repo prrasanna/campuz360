@@ -25,16 +25,23 @@ function checkFixture(code: string, exceptions = IMPORT_BOUNDARY_EXCEPTIONS) {
 }
 
 describe('import boundary enforcement (SHL-11)', () => {
-  it('allows app-local @/ aliases, short relative imports, and app-local deep relative imports', () => {
+  it('allows app-local @/ aliases and short nearby relative imports (./ and ../)', () => {
     const code = [
       imp('@/components/ShellLayout'),
       imp('@/lib/handbook'),
       imp('./Local'),
       imp('../lib/shell-nav'),
       sideImp('./handbook.css'),
-      imp('../../lib/handbook'),
     ].join('\n');
     expect(checkFixture(code)).toEqual([]);
+  });
+
+  it('rejects app-local relative imports going two or more directories up (../../ or deeper)', () => {
+    const code = [imp('../../lib/handbook'), imp('../../components/ShellLayout')].join('\n');
+    const violations = checkFixture(code);
+    expect(violations).toHaveLength(2);
+    expect(formatBoundaryViolation(violations[0]!)).toContain('Use "@/lib/handbook"');
+    expect(formatBoundaryViolation(violations[1]!)).toContain('Use "@/components/ShellLayout"');
   });
 
   it('allows documented public workspace package imports', () => {
