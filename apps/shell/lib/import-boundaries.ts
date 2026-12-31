@@ -50,7 +50,7 @@ function suggestForEscape(repoRoot: string, resolved: string, exportMap: ExportM
   if (appMatch?.[1]) {
     return `Do not import from apps/${appMatch[1]}; use route links (e.g. href="/${appMatch[1]}") or move shared code to @campuz360/*.`;
   }
-  return 'Keep relative imports inside the owning app or package.';
+  return 'Keep imports inside the owning app or package.';
 }
 
 export function checkFileImports(options: {
@@ -65,6 +65,7 @@ export function checkFileImports(options: {
   const relFile = normalize(path.relative(repoRoot, filePath));
   const isExempt = (specifier: string) =>
     exceptions.some((ex) => ex.file === relFile && ex.specifier === specifier && ex.reason.trim().length > 0);
+  const escapesUnit = (resolved: string) => !resolved.startsWith(`${unitRoot}${path.sep}`) && resolved !== unitRoot;
   const violations: BoundaryViolation[] = [];
 
   for (const { specifier, line } of extractImportSpecifiers(code, filePath)) {
@@ -72,7 +73,7 @@ export function checkFileImports(options: {
 
     if (specifier.startsWith('.')) {
       const resolved = path.resolve(path.dirname(filePath), specifier);
-      if (!resolved.startsWith(`${unitRoot}${path.sep}`) && resolved !== unitRoot) {
+      if (escapesUnit(resolved)) {
         violations.push({
           file: relFile,
           line,
@@ -89,6 +90,20 @@ export function checkFileImports(options: {
           specifier,
           message: 'App-local import goes two or more directories up.',
           suggestion,
+        });
+      }
+      continue;
+    }
+
+    if (specifier.startsWith('@/')) {
+      const resolved = path.resolve(unitRoot, specifier.slice(2));
+      if (escapesUnit(resolved)) {
+        violations.push({
+          file: relFile,
+          line,
+          specifier,
+          message: 'Alias import escapes its app/package boundary.',
+          suggestion: suggestForEscape(repoRoot, resolved, exportMap),
         });
       }
       continue;

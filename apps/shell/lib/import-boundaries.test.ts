@@ -67,6 +67,35 @@ describe('import boundary enforcement (SHL-11)', () => {
     expect(checkFixture(code)).toEqual([]);
   });
 
+  it('rejects @/ alias imports that escape the owning app/package root via ../ traversal', () => {
+    const code = [
+      imp('@/../../nexus/lib/roles'),
+      imp('@/../nexus/lib/roles'),
+      imp('@/../../packages/ui/src/lib/cn'),
+      dynImp('@/../flow/lib/workflow'),
+      imp('@/lib/../components/ShellLayout'),
+    ].join('\n');
+    const violations = checkFixture(code);
+    expect(violations).toHaveLength(4);
+    expect(formatBoundaryViolation(violations[0]!)).toContain('apps/shell/app/search/page.tsx:1');
+    expect(formatBoundaryViolation(violations[0]!)).toContain('Alias import escapes its app/package boundary.');
+    expect(formatBoundaryViolation(violations[0]!)).toContain('Keep imports inside the owning app or package.');
+    expect(formatBoundaryViolation(violations[1]!)).toContain('apps/nexus');
+    expect(formatBoundaryViolation(violations[1]!)).toContain('href="/nexus"');
+    expect(formatBoundaryViolation(violations[2]!)).toContain('@campuz360/ui');
+    expect(formatBoundaryViolation(violations[3]!)).toContain('href="/flow"');
+  });
+
+  it('allows valid package-local @/ imports and rejects escapes out of packages/*', () => {
+    const pkgRoot = path.join(REPO_ROOT, 'packages', 'ui');
+    const pkgFile = path.join(pkgRoot, 'src', 'index.ts');
+    expect(checkFileImports({ repoRoot: REPO_ROOT, unitRoot: pkgRoot, filePath: pkgFile, code: imp('@/src/lib/cn'), exportMap })).toEqual([]);
+    const escaped = checkFileImports({ repoRoot: REPO_ROOT, unitRoot: pkgRoot, filePath: pkgFile, code: imp('@/../../apps/shell/lib/handbook'), exportMap });
+    expect(escaped).toHaveLength(1);
+    expect(formatBoundaryViolation(escaped[0]!)).toContain('Alias import escapes its app/package boundary.');
+    expect(formatBoundaryViolation(escaped[0]!)).toContain('apps/shell');
+  });
+
   it('rejects cross-app relative imports with actionable guidance', () => {
     const violations = checkFixture(imp('../../../nexus/lib/roles'));
     expect(violations).toHaveLength(1);
