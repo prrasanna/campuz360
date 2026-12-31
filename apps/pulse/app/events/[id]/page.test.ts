@@ -25,7 +25,7 @@ vi.mock('@campuz360/auth/server', () => ({
   getUserPermissions: mocks.getUserPermissions,
   createClient: mocks.createClient,
 }));
-vi.mock('../../../lib/inbox-preview', () => ({
+vi.mock('@/lib/inbox-preview', () => ({
   loadCampusInboxPreview: mocks.loadCampusInboxPreview,
 }));
 

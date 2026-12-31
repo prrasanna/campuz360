@@ -3,8 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { createClient, userHasPermission } from '@campuz360/auth/server';
 import { campusFail, campusOk } from '@campuz360/ui';
-import { getActiveResidentUser } from '../../lib/active-user';
-import { changeRequestDecisionSchema, resolveChangeRequestStatus } from '../../lib/change-requests';
+import { getActiveResidentUser } from '@/lib/active-user';
+import { changeRequestDecisionSchema, resolveChangeRequestStatus } from '@/lib/change-requests';
 
 export async function decideRoomChangeAction(formData: FormData) {
   const user = await getActiveResidentUser();

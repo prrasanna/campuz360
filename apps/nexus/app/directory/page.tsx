@@ -18,14 +18,14 @@ import {
   getDirectorySelectColumns,
   parseDirectoryParams,
   sanitizeDirectoryRows,
-} from '../../lib/directory';
-import { loadCampusInboxPreview } from '../../lib/inbox-preview';
-import { nexusNav } from '../../lib/nav';
+} from '@/lib/directory';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { nexusNav } from '@/lib/nav';
 import {
   groupAssignmentsByUser,
   type FormattedRoleAssignment,
   type RoleAssignmentRow,
-} from '../../lib/roles';
+} from '@/lib/roles';
 import { revokeRoleAction } from './actions';
 import { DirectoryFilters } from './DirectoryFilters';
 import { DirectoryNameCell } from './DirectoryNameCell';

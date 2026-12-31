@@ -83,6 +83,17 @@ Publishing an announcement and saving preferences toast the result. Mark read / 
 > - No housing inventory (Residence)
 > - Keep `create_notification` grants tight (authenticated only; not anon)
 
+## Import alias (`@/`)
+
+`apps/connect/tsconfig.json` maps `@/*` to `./*` (the `apps/connect/` app root).
+
+- Use `@/` for app-local imports that would traverse two or more parent directories (`../../` or deeper):
+  - `import { MarkAllReadButton } from '@/components/InboxToastActions';`
+  - `import { CONNECT_NAV } from '@/lib/nav';`
+- Keep short, nearby relative imports (`./` and single `../`) where clearer.
+- Never use `@/` to reach another app or bypass `@campuz360/*` workspace packages.
+- Preserve existing `'use client'` and `'use server'` module boundaries when migrating imports.
+
 ## Related reading
 
 - [Data & security](/handbook/security)

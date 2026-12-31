@@ -86,6 +86,17 @@ Submitting leave, approving, and rejecting show a promise toast with success or 
 > - Do not publish campus-wide announcements (Connect)
 > - Do not add Module Federation remotes
 
+## Import alias (`@/`)
+
+`apps/flow/tsconfig.json` maps `@/*` to `./*` (the `apps/flow/` app root).
+
+- Use `@/` for app-local imports that would traverse two or more parent directories (`../../` or deeper):
+  - `import { ApprovalTimeline } from '@/components/ApprovalTimeline';`
+  - `import { buildPipelineSteps } from '@/lib/workflow';`
+- Keep short, nearby relative imports (`./` and single `../`) where clearer.
+- Never use `@/` to reach another app or bypass `@campuz360/*` workspace packages.
+- Preserve existing `'use client'` and `'use server'` module boundaries when migrating imports.
+
 ## Related reading
 
 - [Feature backlog](/handbook/backlog) — Flow section

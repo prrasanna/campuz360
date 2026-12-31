@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { revalidatePath } from 'next/cache';
 import { createClient, userHasPermission } from '@campuz360/auth/server';
-import { getActiveResidentUser } from '../../lib/active-user';
+import { getActiveResidentUser } from '@/lib/active-user';
 import { decideRoomChangeAction } from './actions';
 
 vi.mock('next/cache', () => ({
@@ -13,7 +13,7 @@ vi.mock('@campuz360/auth/server', () => ({
   userHasPermission: vi.fn(),
 }));
 
-vi.mock('../../lib/active-user', () => ({
+vi.mock('@/lib/active-user', () => ({
   getActiveResidentUser: vi.fn(),
 }));
 

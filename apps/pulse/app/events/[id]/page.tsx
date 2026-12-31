@@ -14,10 +14,10 @@ import {
   ModuleChrome,
   RichTextView,
 } from '@campuz360/ui';
-import { cancelRegistrationAction, markAttendedAction, registerAction, updateLocationAction } from '../../actions';
-import { canManageEvent } from '../../../lib/event-auth';
-import { loadCampusInboxPreview } from '../../../lib/inbox-preview';
-import { PULSE_NAV } from '../../../lib/nav';
+import { cancelRegistrationAction, markAttendedAction, registerAction, updateLocationAction } from '@/app/actions';
+import { canManageEvent } from '@/lib/event-auth';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { PULSE_NAV } from '@/lib/nav';
 
 type AttendeeRow = {
   id: string;

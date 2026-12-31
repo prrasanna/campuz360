@@ -3,8 +3,8 @@ import { createClient, getUser, getUserPermissions } from '@campuz360/auth/serve
 import { shellUrl, NEXUS_LOGIN_PATH } from '@campuz360/auth';
 import { Button, CampusToastForm, Card, DialogFormFooter, FormModal, ModuleChrome } from '@campuz360/ui';
 import { savePrefsAction } from '../actions';
-import { loadCampusInboxPreview } from '../../lib/inbox-preview';
-import { CONNECT_NAV } from '../../lib/nav';
+import { loadCampusInboxPreview } from '@/lib/inbox-preview';
+import { CONNECT_NAV } from '@/lib/nav';
 
 export default async function SettingsPage() {
   const user = await getUser();
