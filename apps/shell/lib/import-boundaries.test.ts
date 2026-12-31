@@ -42,6 +42,18 @@ describe('import boundary enforcement (SHL-11)', () => {
     expect(violations).toHaveLength(2);
     expect(formatBoundaryViolation(violations[0]!)).toContain('Use "@/lib/handbook"');
     expect(formatBoundaryViolation(violations[1]!)).toContain('Use "@/components/ShellLayout"');
+
+    const deepFile = path.join(SHELL_ROOT, 'app', 'handbook', '[slug]', 'page.tsx');
+    const deepViolations = checkFileImports({
+      repoRoot: REPO_ROOT,
+      unitRoot: SHELL_ROOT,
+      filePath: deepFile,
+      code: [imp('../../../lib/handbook'), imp('../../../components/HandbookMarkdown')].join('\n'),
+      exportMap,
+    });
+    expect(deepViolations).toHaveLength(2);
+    expect(formatBoundaryViolation(deepViolations[0]!)).toContain('Use "@/lib/handbook"');
+    expect(formatBoundaryViolation(deepViolations[1]!)).toContain('Use "@/components/HandbookMarkdown"');
   });
 
   it('allows documented public workspace package imports', () => {
